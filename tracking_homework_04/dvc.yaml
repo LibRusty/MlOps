@@ -1,0 +1,17 @@
+stages:
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - ai-vs-human-generated-dataset-hw/Train_1
+    outs:
+      - models/base_model.pth
+
+  finetune:
+    cmd: python src/finetune.py
+    deps:
+      - src/finetune.py
+      - ai-vs-human-generated-dataset-hw/Train_2
+      - models/base_model.pth
+    outs:
+      - models/finetuned_model.pth
